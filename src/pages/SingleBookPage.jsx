@@ -72,11 +72,10 @@ export default function SingleBookPage() {
           return
         }
 
-
         // update the book state with the new review
         setBook(prevState => ({
           ...prevState,
-          reviews: [...prevState.reviews, data]
+          reviews: [...prevState.reviews, data.review]
         }))
 
         // reset the form
@@ -88,8 +87,6 @@ export default function SingleBookPage() {
         })
       })
   }
-
-
 
 
   return (
@@ -108,20 +105,20 @@ export default function SingleBookPage() {
           {
             book?.reviews?.map(review => {
               return (
-                <div className='card mb-2' key={review.id}>
+                <div className='card mb-2' key={review?.id}>
 
                   <div className="card-body">
 
-                    <h5>Summary: {review.summary}</h5>
-                    <div>Vote: {review.vote.toFixed(1)}</div>
+                    <h5>Summary: {review?.summary}</h5>
+                    <div>Vote: {review?.vote?.toFixed(1)}</div>
                     <p>
-                      {review.content}
+                      {review?.content}
                     </p>
                   </div>
 
 
                   {
-                    review.nickname && (
+                    review?.nickname && (
                       <div className="card-footer">
                         <span>Author: {review?.nickname}</span>
                       </div>

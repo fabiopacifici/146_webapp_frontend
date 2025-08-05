@@ -1,6 +1,7 @@
-import Jumbotron from "../components/Jumbotron"
-import BookCard from "../components/BookCard"
 import { useState, useEffect } from 'react'
+import Jumbotron from "../components/Jumbotron"
+import BooksList from '../components/BooksList'
+
 
 export default function BooksPage() {
 
@@ -8,7 +9,7 @@ export default function BooksPage() {
   const [books, setBooks] = useState([])
 
   console.log(api_server_url);
-  
+
 
   useEffect(() => {
 
@@ -31,30 +32,7 @@ export default function BooksPage() {
       <Jumbotron title='Explore Our Books' text='Discover our curated collection of books across all genres. From bestsellers to hidden gems, find your next great read here.' cta='Browse Collection' />
 
 
-
-      <section>
-
-        <div className="container">
-
-          <div className="row row-cols-1 row-cols-md-3 g-3">
-
-
-            {
-              books.map(book => {
-                return (
-
-                  <BookCard book={book} key={book.id} />
-
-                )
-              })
-            }
-
-          </div>
-        </div>
-
-      </section>
-
-
+      <BooksList books={books} />
 
 
     </>

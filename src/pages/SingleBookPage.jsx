@@ -1,11 +1,14 @@
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
+
 import Jumbotron from '../components/Jumbotron'
 
 export default function SingleBookPage() {
 
   const { id } = useParams()
   const [book, setBook] = useState({})
+  const navigate = useNavigate()
+  
   const api_server_url = `${import.meta.env.VITE_BACKEND_API_SERVER + import.meta.env.VITE_BACKEND_BOOKS_ENDPOINT}/${id}`
   console.log(api_server_url);
 
@@ -18,7 +21,18 @@ export default function SingleBookPage() {
       .then(res => res.json())
       .then(data => {
         console.log(data);
+        //setBook(data)
+
+        // handle the error
+        if (data.error) {
+          // navigate the user to ta not found route
+          if (data.message === 'Not found') {
+            return navigate('/not-found')
+          }
+          
+        }
         setBook(data)
+
       })
   }, [])
 

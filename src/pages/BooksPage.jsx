@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 
 export default function BooksPage() {
 
-  const api_server_url = import.meta.env.VITE_BACKEND_API_SERVER
+  const api_server_url = import.meta.env.VITE_BACKEND_API_SERVER + import.meta.env.VITE_BACKEND_BOOKS_ENDPOINT
   const [books, setBooks] = useState([])
 
 

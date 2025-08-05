@@ -6,7 +6,7 @@ export default function SingleBookPage() {
 
   const { id } = useParams()
   const [book, setBook] = useState({})
-  const api_server_url = `${import.meta.env.VITE_BACKEND_API_SERVER}/${id}`
+  const api_server_url = `${import.meta.env.VITE_BACKEND_API_SERVER + import.meta.env.VITE_BACKEND_BOOKS_ENDPOINT}/${id}`
   console.log(api_server_url);
 
 
@@ -26,7 +26,10 @@ export default function SingleBookPage() {
 
   return (
     <>
-      <Jumbotron title={book?.title} text={book?.plot} cta={`View ${book?.title}`} />
+
+
+      <Jumbotron title={book?.title} text={book?.plot} cta={`View ${book?.title}`} image={book?.cover_image} />
+
 
       <section>
         <div className="container">

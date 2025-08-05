@@ -4,8 +4,8 @@ export default function BookCard({ book }) {
 
   return (
     <div className="col">
-      <div className="card">
-        <img className="card-img-top" src={book.cover_image} alt="" />
+      <div className="card h-100">
+        <img className="card-img-top" src={import.meta.env.VITE_BACKEND_API_SERVER + book.cover_image} alt="" />
 
         <div className="card-body">
           <h3>{book.title}</h3>

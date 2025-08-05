@@ -1,10 +1,6 @@
 export default function Jumbotron({ title, text, cta, image }) {
 
 
-  console.log(image);
-
-
-
   return (
     <div className="p-5 mb-4 bg-light rounded-0">
       <div className="container-fluid py-5">

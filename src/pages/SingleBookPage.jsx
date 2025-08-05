@@ -5,15 +5,22 @@ import Jumbotron from '../components/Jumbotron'
 
 export default function SingleBookPage() {
 
-  const { id } = useParams()
   const [book, setBook] = useState({})
+
+  const [formData, setFormData] = useState({
+    nickname: '',
+    summary: '',
+    vote: 1,
+    content: ''
+  })
+
   const navigate = useNavigate()
-  
+  const { id } = useParams()
+
   const api_server_url = `${import.meta.env.VITE_BACKEND_API_SERVER + import.meta.env.VITE_BACKEND_BOOKS_ENDPOINT}/${id}`
   console.log(api_server_url);
 
 
-  console.log(id);
 
   useEffect(() => {
 
@@ -29,12 +36,59 @@ export default function SingleBookPage() {
           if (data.message === 'Not found') {
             return navigate('/not-found')
           }
-          
+
         }
         setBook(data)
 
       })
   }, [])
+
+
+
+  function handleSubmit(e) {
+    e.preventDefault()
+
+    // get the from data
+    console.log(formData);
+
+
+    // perform the fetch request to store the review
+    fetch(`${api_server_url}/reviews`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    })
+      .then(res => res.json())
+      .then(data => {
+        console.log(data);
+
+        // handle the response
+        if (data.error) {
+          // show an error message
+          console.error(data.message);
+
+          return
+        }
+
+
+        // update the book state with the new review
+        setBook(prevState => ({
+          ...prevState,
+          reviews: [...prevState.reviews, data]
+        }))
+
+        // reset the form
+        setFormData({
+          nickname: '',
+          summary: '',
+          vote: 1,
+          content: ''
+        })
+      })
+  }
+
 
 
 
@@ -84,12 +138,14 @@ export default function SingleBookPage() {
 
         </div>
       </section>
-
+      {/* /Book */}
 
       <section>
         <div className="container">
           <h4 className="text-muted">Add a review</h4>
-          <form className="card p-2 ">
+
+
+          <form className="card p-2" onSubmit={handleSubmit}>
             <div className="mb-3">
               <label htmlFor="nickname" className="form-label">Nickname</label>
               <input
@@ -99,9 +155,13 @@ export default function SingleBookPage() {
                 id="nickname"
                 aria-describedby="helpId"
                 placeholder="Type a nickname for your review"
+                value={formData.nickname}
+                onChange={(e) => setFormData({ ...formData, nickname: e.target.value })}
+
               />
               <small id="helpId" className="form-text text-muted">Help text</small>
             </div>
+            {/* /Nickname */}
 
             <div className="mb-3">
               <label htmlFor="summary" className="form-label">Summary</label>
@@ -112,15 +172,45 @@ export default function SingleBookPage() {
                 id="summary"
                 aria-describedby="helpId"
                 placeholder="Type your review summary"
+                value={formData.summary}
+                onChange={(e) => setFormData({ ...formData, summary: e.target.value })}
               />
               <small id="helpId" className="form-text text-muted">Help text</small>
             </div>
+            {/* /Summary */}
+
+            <div className="mb-3">
+              <label htmlFor="vote" className="form-label">vote</label>
+              <input
+                type="number"
+                step="1"
+                min="1"
+                max="5"
+                className="form-control"
+                name="vote"
+                id="vote"
+                aria-describedby="helpId"
+                placeholder="Type your review vote"
+                value={formData.vote}
+                onChange={(e) => setFormData({ ...formData, vote: e.target.value })}
+              />
+              <small id="helpId" className="form-text text-muted">Help text</small>
+            </div>
+            {/* /Vote */}
+
 
             <div className="mb-3">
               <label htmlFor="content" className="form-label">Content</label>
-              <textarea className="form-control" name="content" id="content" rows="4"></textarea>
+              <textarea
+                className="form-control"
+                name="content"
+                id="content"
+                rows="4"
+                value={formData.content}
+                onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+              ></textarea>
             </div>
-
+            {/* /Content */}
 
             <button
               type="submit"
@@ -130,11 +220,11 @@ export default function SingleBookPage() {
             </button>
 
 
-
           </form>
 
         </div>
       </section>
+      {/* /Book review Form */}
 
     </>
 

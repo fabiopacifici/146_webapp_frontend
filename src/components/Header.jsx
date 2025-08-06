@@ -18,6 +18,16 @@ export default function Header() {
       id: 3,
       to: '/contacts',
       text: 'Contact us',
+    },
+    {
+      id: 4,
+      to: '/login',
+      text: 'Login',
+    },
+    {
+      id: 5,
+      to: '/register',
+      text: 'Register',
     }
   ]
 
@@ -46,7 +56,7 @@ export default function Header() {
                 menu.map(item => {
                   return (
                     <li className="nav-item" key={item.id}>
-                      
+
                       <NavLink className="nav-link" to={item.to} aria-current="page">
                         {item.text}
                       </NavLink>
@@ -72,7 +82,6 @@ export default function Header() {
           </div>
         </div>
       </nav>
-
 
 
     </header>
